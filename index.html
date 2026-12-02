@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --background:#210181dd; --card:#8587C5; --button:#202844;
+      --background:#210181dd; --card:#8587C5; --button:#303c66;
       --button-hover:#33407b; --lilac:#cff1ca; --text:#060101;
       --muted:#E2E3F5; --border:rgba(202, 174, 252, 0.927);
     }
@@ -201,12 +201,12 @@
         image.style.cursor = "zoom-in"; box.appendChild(image);
       } else if (mediaType === "audio") {
         const audio = document.createElement("audio");
-        audio.controls = true; audio.preload = "metadata"; audio.src = item.url;
+        audio.controls = true; audio.preload = "none"; audio.src = item.url;
         audio.setAttribute("aria-label", item.name || "Аудиоплеер");
         audio.addEventListener("error", () => console.warn("Не удалось загрузить аудиофайл:", item.url, audio.error));
         box.appendChild(audio);
       } else if (mediaType === "video") {
-        const video = document.createElement("video"); video.controls = true; video.preload = "metadata"; video.playsInline = true; video.src = item.url; box.appendChild(video);
+        const video = document.createElement("video"); video.controls = true; video.preload = "none"; video.playsInline = true; video.src = item.url; box.appendChild(video);
       }
       box.appendChild(name);
       const actions = document.createElement("div"); actions.className = "media-actions";
